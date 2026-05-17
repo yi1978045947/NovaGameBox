@@ -1,0 +1,4 @@
+#include "resource.h"
+
+IDI_NOVAGAMEBOX ICON "resources\\nova.ico"
+IDI_SMALL ICON "resources\\nova.ico"

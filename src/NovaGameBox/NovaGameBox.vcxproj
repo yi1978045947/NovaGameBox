@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>16.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{86D93242-4B6A-4D2F-B750-9C28B9EBD2E4}</ProjectGuid>
+    <RootNamespace>NovaGameBox</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <RepoRoot>$(MSBuildThisFileDirectory)..\..\</RepoRoot>
+    <CefRoot>$(RepoRoot)CefProject\cef_binary_109.1.2+g2f7620c+chromium-109.0.5414.61_windows32_beta</CefRoot>
+    <SdoSdkRoot>E:\Codex项目\GameBoxCode\GGameBox\GameBox\Release\sdo</SdoSdkRoot>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <OutDir>$(RepoRoot)bin\$(Configuration)\</OutDir>
+    <IntDir>$(RepoRoot)obj\$(Configuration)\$(ProjectName)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <OutDir>$(RepoRoot)bin\$(Configuration)\</OutDir>
+    <IntDir>$(RepoRoot)obj\$(Configuration)\$(ProjectName)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <DisableSpecificWarnings>4100;4127;4244;4324;4481;4512;4701;4702;4996;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;UNICODE;_UNICODE;NOMINMAX;WIN32_LEAN_AND_MEAN;_DEBUG;_HAS_ITERATOR_DEBUGGING=0;_HAS_EXCEPTIONS=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(CefRoot);$(CefRoot)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>libcef.lib;libcef_dll_wrapper.lib;d3d11.lib;d3dcompiler.lib;dxgi.lib;dxguid.lib;user32.lib;gdi32.lib;shell32.lib;ole32.lib;comctl32.lib;shlwapi.lib;ws2_32.lib;advapi32.lib;winhttp.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(CefRoot)\Debug;$(CefRoot)\win32\libcef_dll_wrapper\Debug;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+    <PostBuildEvent>
+      <Command>powershell -NoProfile -ExecutionPolicy Bypass -Command "Copy-Item -Path '$(CefRoot)\Debug\*' -Destination '$(OutDir)' -Force; Copy-Item -Path '$(CefRoot)\Resources\*' -Destination '$(OutDir)' -Recurse -Force; New-Item -ItemType Directory -Force -Path '$(OutDir)frontend' | Out-Null; if (Test-Path '$(RepoRoot)frontend\dist') { Copy-Item -Path '$(RepoRoot)frontend\dist' -Destination '$(OutDir)frontend\' -Recurse -Force }; if (Test-Path '$(RepoRoot)frontend\app') { Copy-Item -Path '$(RepoRoot)frontend\app' -Destination '$(OutDir)frontend\' -Recurse -Force }; if (Test-Path '$(RepoRoot)asset') { New-Item -ItemType Directory -Force -Path '$(OutDir)frontend\app\asset' | Out-Null; Copy-Item -Path '$(RepoRoot)asset\*' -Destination '$(OutDir)frontend\app\asset\' -Recurse -Force }; if (Test-Path '$(SdoSdkRoot)') { New-Item -ItemType Directory -Force -Path '$(OutDir)sdo' | Out-Null; Copy-Item -Path '$(SdoSdkRoot)\*' -Destination '$(OutDir)sdo\' -Recurse -Force }"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <DisableSpecificWarnings>4100;4127;4244;4324;4481;4512;4701;4702;4996;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;UNICODE;_UNICODE;NOMINMAX;WIN32_LEAN_AND_MEAN;NDEBUG;_HAS_EXCEPTIONS=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(CefRoot);$(CefRoot)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>libcef.lib;libcef_dll_wrapper.lib;d3d11.lib;d3dcompiler.lib;dxgi.lib;dxguid.lib;user32.lib;gdi32.lib;shell32.lib;ole32.lib;comctl32.lib;shlwapi.lib;ws2_32.lib;advapi32.lib;winhttp.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(CefRoot)\Release;$(CefRoot)\win32\libcef_dll_wrapper\Release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+    <PostBuildEvent>
+      <Command>powershell -NoProfile -ExecutionPolicy Bypass -Command "Copy-Item -Path '$(CefRoot)\Release\*' -Destination '$(OutDir)' -Force; Copy-Item -Path '$(CefRoot)\Resources\*' -Destination '$(OutDir)' -Recurse -Force; New-Item -ItemType Directory -Force -Path '$(OutDir)frontend' | Out-Null; if (Test-Path '$(RepoRoot)frontend\dist') { Copy-Item -Path '$(RepoRoot)frontend\dist' -Destination '$(OutDir)frontend\' -Recurse -Force }; if (Test-Path '$(RepoRoot)frontend\app') { Copy-Item -Path '$(RepoRoot)frontend\app' -Destination '$(OutDir)frontend\' -Recurse -Force }; if (Test-Path '$(RepoRoot)asset') { New-Item -ItemType Directory -Force -Path '$(OutDir)frontend\app\asset' | Out-Null; Copy-Item -Path '$(RepoRoot)asset\*' -Destination '$(OutDir)frontend\app\asset\' -Recurse -Force }; if (Test-Path '$(SdoSdkRoot)') { New-Item -ItemType Directory -Force -Path '$(OutDir)sdo' | Out-Null; Copy-Item -Path '$(SdoSdkRoot)\*' -Destination '$(OutDir)sdo\' -Recurse -Force }"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="entry\main.cpp" />
+    <ClCompile Include="app\NovaGameBoxApp.cpp" />
+    <ClCompile Include="bridge\NativeBridge.cpp" />
+    <ClCompile Include="common\DiagnosticsLog.cpp" />
+    <ClCompile Include="download\DownloadService.cpp" />
+    <ClCompile Include="cef\CefAppImpl.cpp" />
+    <ClCompile Include="cef\CefOsrHost.cpp" />
+    <ClCompile Include="cef\CefClientImpl.cpp" />
+    <ClCompile Include="game\GameService.cpp" />
+    <ClCompile Include="login\LoginSdkAdapter.cpp" />
+    <ClCompile Include="render\Dx11RenderContext.cpp" />
+    <ClCompile Include="update\UpdateService.cpp" />
+    <ClCompile Include="window\MainWindow.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="NovaGameBox.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="app\NovaGameBoxApp.h" />
+    <ClInclude Include="bridge\NativeBridge.h" />
+    <ClInclude Include="cef\CefAppImpl.h" />
+    <ClInclude Include="cef\CefOsrHost.h" />
+    <ClInclude Include="cef\CefClientImpl.h" />
+    <ClInclude Include="common\ComPtrUtil.h" />
+    <ClInclude Include="common\DiagnosticsLog.h" />
+    <ClInclude Include="download\DownloadService.h" />
+    <ClInclude Include="game\GameService.h" />
+    <ClInclude Include="login\LoginSdkInterfaces.h" />
+    <ClInclude Include="login\LoginSdkAdapter.h" />
+    <ClInclude Include="render\Dx11RenderContext.h" />
+    <ClInclude Include="resource.h" />
+    <ClInclude Include="SdoInclude\interface.h" />
+    <ClInclude Include="SdoInclude\SDOA4Client.h" />
+    <ClInclude Include="SdoInclude\SDOADx11.h" />
+    <ClInclude Include="update\UpdateService.h" />
+    <ClInclude Include="window\MainWindow.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Manifest Include="app.manifest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="resources\nova.ico" />
+    <Image Include="resources\nova-icon-preview.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\CefProject\cef_binary_109.1.2+g2f7620c+chromium-109.0.5414.61_windows32_beta\win32\libcef_dll_wrapper\libcef_dll_wrapper.vcxproj">
+      <Project>{506d3fe8-2293-34a1-afe7-96e72269b271}</Project>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>

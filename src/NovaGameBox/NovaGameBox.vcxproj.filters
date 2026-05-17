@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="entry"><UniqueIdentifier>{1DAD18B0-3D12-4D4A-9F5D-12A4A4F1C5B2}</UniqueIdentifier></Filter>
+    <Filter Include="app"><UniqueIdentifier>{8B25E80F-38C1-49B1-B454-4DFCC937B062}</UniqueIdentifier></Filter>
+    <Filter Include="bridge"><UniqueIdentifier>{11D63F9A-B4B2-4D4B-BC5F-F2F8F2A0DF60}</UniqueIdentifier></Filter>
+    <Filter Include="cef"><UniqueIdentifier>{D7F042FA-4E75-4E40-ADE0-40B9C30D3E18}</UniqueIdentifier></Filter>
+    <Filter Include="common"><UniqueIdentifier>{842542EC-6F59-484B-81D6-6C41CD78DDA5}</UniqueIdentifier></Filter>
+    <Filter Include="download"><UniqueIdentifier>{2ED90F71-4FA6-4B2C-A00E-69C18C9D0E71}</UniqueIdentifier></Filter>
+    <Filter Include="game"><UniqueIdentifier>{21CBCC51-3A97-4E6B-8B86-40B7EC7F76EF}</UniqueIdentifier></Filter>
+    <Filter Include="login"><UniqueIdentifier>{D63B9879-7F25-4268-A227-29E5F9965B1B}</UniqueIdentifier></Filter>
+    <Filter Include="render"><UniqueIdentifier>{3B371CA2-955E-4556-8E02-7D06E770CF01}</UniqueIdentifier></Filter>
+    <Filter Include="SdoInclude"><UniqueIdentifier>{E403D339-207A-4289-B8E0-B2DA9975D6EA}</UniqueIdentifier></Filter>
+    <Filter Include="update"><UniqueIdentifier>{1B6A68AA-3279-49B7-99DE-F4F22F3EE4D5}</UniqueIdentifier></Filter>
+    <Filter Include="window"><UniqueIdentifier>{013F81DD-4C7E-48D9-A191-06403569156F}</UniqueIdentifier></Filter>
+    <Filter Include="resources"><UniqueIdentifier>{79B4F020-7060-43EB-B5B7-418A169F0983}</UniqueIdentifier></Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="entry\main.cpp"><Filter>entry</Filter></ClCompile>
+    <ClCompile Include="app\NovaGameBoxApp.cpp"><Filter>app</Filter></ClCompile>
+    <ClCompile Include="bridge\NativeBridge.cpp"><Filter>bridge</Filter></ClCompile>
+    <ClCompile Include="common\DiagnosticsLog.cpp"><Filter>common</Filter></ClCompile>
+    <ClCompile Include="download\DownloadService.cpp"><Filter>download</Filter></ClCompile>
+    <ClCompile Include="cef\CefAppImpl.cpp"><Filter>cef</Filter></ClCompile>
+    <ClCompile Include="cef\CefOsrHost.cpp"><Filter>cef</Filter></ClCompile>
+    <ClCompile Include="cef\CefClientImpl.cpp"><Filter>cef</Filter></ClCompile>
+    <ClCompile Include="game\GameService.cpp"><Filter>game</Filter></ClCompile>
+    <ClCompile Include="login\LoginSdkAdapter.cpp"><Filter>login</Filter></ClCompile>
+    <ClCompile Include="render\Dx11RenderContext.cpp"><Filter>render</Filter></ClCompile>
+    <ClCompile Include="update\UpdateService.cpp"><Filter>update</Filter></ClCompile>
+    <ClCompile Include="window\MainWindow.cpp"><Filter>window</Filter></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="NovaGameBox.rc"><Filter>resources</Filter></ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="app\NovaGameBoxApp.h"><Filter>app</Filter></ClInclude>
+    <ClInclude Include="bridge\NativeBridge.h"><Filter>bridge</Filter></ClInclude>
+    <ClInclude Include="cef\CefAppImpl.h"><Filter>cef</Filter></ClInclude>
+    <ClInclude Include="cef\CefOsrHost.h"><Filter>cef</Filter></ClInclude>
+    <ClInclude Include="cef\CefClientImpl.h"><Filter>cef</Filter></ClInclude>
+    <ClInclude Include="common\ComPtrUtil.h"><Filter>common</Filter></ClInclude>
+    <ClInclude Include="common\DiagnosticsLog.h"><Filter>common</Filter></ClInclude>
+    <ClInclude Include="download\DownloadService.h"><Filter>download</Filter></ClInclude>
+    <ClInclude Include="game\GameService.h"><Filter>game</Filter></ClInclude>
+    <ClInclude Include="login\LoginSdkInterfaces.h"><Filter>login</Filter></ClInclude>
+    <ClInclude Include="login\LoginSdkAdapter.h"><Filter>login</Filter></ClInclude>
+    <ClInclude Include="render\Dx11RenderContext.h"><Filter>render</Filter></ClInclude>
+    <ClInclude Include="resource.h"><Filter>resources</Filter></ClInclude>
+    <ClInclude Include="SdoInclude\interface.h"><Filter>SdoInclude</Filter></ClInclude>
+    <ClInclude Include="SdoInclude\SDOA4Client.h"><Filter>SdoInclude</Filter></ClInclude>
+    <ClInclude Include="SdoInclude\SDOADx11.h"><Filter>SdoInclude</Filter></ClInclude>
+    <ClInclude Include="update\UpdateService.h"><Filter>update</Filter></ClInclude>
+    <ClInclude Include="window\MainWindow.h"><Filter>window</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Manifest Include="app.manifest"><Filter>resources</Filter></Manifest>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="resources\nova.ico"><Filter>resources</Filter></Image>
+    <Image Include="resources\nova-icon-preview.png"><Filter>resources</Filter></Image>
+  </ItemGroup>
+</Project>

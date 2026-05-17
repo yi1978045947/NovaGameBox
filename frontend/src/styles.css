@@ -1,0 +1,172 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  color: #f4f7fb;
+  background: #0a0f18;
+  font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+
+button {
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: 86px 1fr;
+  min-height: 100vh;
+  background:
+    linear-gradient(120deg, rgba(191, 41, 52, 0.28), transparent 34%),
+    linear-gradient(145deg, #111827, #0a0f18 68%);
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px 14px;
+  background: rgba(3, 8, 15, 0.76);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brand {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 18px;
+  border-radius: 8px;
+  background: #e2b761;
+  color: #111827;
+  font-weight: 800;
+}
+
+.rail-button {
+  width: 58px;
+  height: 40px;
+  border-radius: 8px;
+  background: transparent;
+  color: #91a0b7;
+}
+
+.rail-button.active,
+.rail-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.workspace {
+  padding: 28px 34px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: #e2b761;
+  font-size: 13px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: 28px;
+}
+
+.login-button,
+.actions button {
+  min-width: 112px;
+  height: 40px;
+  border-radius: 8px;
+  background: #d73b46;
+  font-weight: 700;
+}
+
+.hero {
+  min-height: 310px;
+  display: flex;
+  align-items: flex-end;
+  padding: 34px;
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, rgba(5, 8, 13, 0.92), rgba(5, 8, 13, 0.28)),
+    linear-gradient(135deg, #241219, #182136 55%, #0d111a);
+}
+
+.hero-copy {
+  max-width: 560px;
+}
+
+.hero h2 {
+  margin-bottom: 12px;
+  font-size: 38px;
+}
+
+.summary {
+  color: #c8d2e1;
+  line-height: 1.8;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.actions .ghost {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.5fr;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.panel {
+  min-height: 138px;
+  padding: 20px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.075);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.panel p {
+  color: #b9c5d7;
+  line-height: 1.7;
+}
+
+.game-list {
+  display: grid;
+  gap: 10px;
+}
+
+.game-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.game-item strong {
+  color: #e2b761;
+}

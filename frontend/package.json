@@ -1,0 +1,20 @@
+{
+  "name": "nova-game-box-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "sync:runtime": "node scripts/sync-runtime-app.mjs",
+    "test": "node --test tests/app-shell-contract.test.mjs",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173"
+  },
+  "dependencies": {
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.3",
+    "vite": "^5.4.19"
+  }
+}

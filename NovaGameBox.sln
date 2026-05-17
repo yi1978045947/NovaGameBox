@@ -1,0 +1,39 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.32126.315
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "NovaGameBox", "src\NovaGameBox\NovaGameBox.vcxproj", "{86D93242-4B6A-4D2F-B750-9C28B9EBD2E4}"
+	ProjectSection(ProjectDependencies) = postProject
+		{506D3FE8-2293-34A1-AFE7-96E72269B271} = {506D3FE8-2293-34A1-AFE7-96E72269B271}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "libcef_dll_wrapper", "CefProject\cef_binary_109.1.2+g2f7620c+chromium-109.0.5414.61_windows32_beta\win32\libcef_dll_wrapper\libcef_dll_wrapper.vcxproj", "{506D3FE8-2293-34A1-AFE7-96E72269B271}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "NovaGameBoxUpdater", "src\NovaGameBoxUpdater\NovaGameBoxUpdater.vcxproj", "{D48D67A8-65D4-4D02-8E9F-1F9A4F4BC231}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Win32 = Debug|Win32
+		Release|Win32 = Release|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{86D93242-4B6A-4D2F-B750-9C28B9EBD2E4}.Debug|Win32.ActiveCfg = Debug|Win32
+		{86D93242-4B6A-4D2F-B750-9C28B9EBD2E4}.Debug|Win32.Build.0 = Debug|Win32
+		{86D93242-4B6A-4D2F-B750-9C28B9EBD2E4}.Release|Win32.ActiveCfg = Release|Win32
+		{86D93242-4B6A-4D2F-B750-9C28B9EBD2E4}.Release|Win32.Build.0 = Release|Win32
+		{506D3FE8-2293-34A1-AFE7-96E72269B271}.Debug|Win32.ActiveCfg = Debug|Win32
+		{506D3FE8-2293-34A1-AFE7-96E72269B271}.Debug|Win32.Build.0 = Debug|Win32
+		{506D3FE8-2293-34A1-AFE7-96E72269B271}.Release|Win32.ActiveCfg = Release|Win32
+		{506D3FE8-2293-34A1-AFE7-96E72269B271}.Release|Win32.Build.0 = Release|Win32
+		{D48D67A8-65D4-4D02-8E9F-1F9A4F4BC231}.Debug|Win32.ActiveCfg = Debug|Win32
+		{D48D67A8-65D4-4D02-8E9F-1F9A4F4BC231}.Debug|Win32.Build.0 = Debug|Win32
+		{D48D67A8-65D4-4D02-8E9F-1F9A4F4BC231}.Release|Win32.ActiveCfg = Release|Win32
+		{D48D67A8-65D4-4D02-8E9F-1F9A4F4BC231}.Release|Win32.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {414E1836-2689-42B7-919D-7AE829EEA28D}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "games": [
+    {
+      "id": "mxd",
+      "legacyAppId": 1,
+      "name": "冒险岛",
+      "iconText": "岛",
+      "category": "mmorpg",
+      "enabled": true,
+      "sortIndex": 2,
+      "version": "1",
+      "sizeText": "33.9GB",
+      "downloadUrl": "https://mxd.web.sdo.com/web7/download/down.html",
+      "storePage": "./pages/mxd_ingame.html",
+      "assets": {
+        "icon": "./asset/games/mxd/icon.png",
+        "cover": "./asset/games/mxd/cover.jpg"
+      },
+      "launch": {
+        "loginPath": "SDO\\sdologinentry.dll",
+        "start": "MapleStory.exe",
+        "client": "MapleStory.exe",
+        "arguments": "",
+        "workingDirectory": "."
+      },
+      "scan": {
+        "requiredFiles": ["MapleStory.exe", "WzMs.dll"],
+        "optionalFiles": ["SDO\\sdologinentry.dll"],
+        "shortcutNames": ["冒险岛", "MapleStory", "mxd"],
+        "folderHints": ["冒险岛", "MapleStory", "mxd"],
+        "registry": [
+          {
+            "root": "HKLM",
+            "key": "Software\\SNDA",
+            "value": "path"
+          },
+          {
+            "root": "HKLM",
+            "key": "Software\\WOW6432Node\\SNDA",
+            "value": "path"
+          }
+        ]
+      }
+    },
+    {
+      "id": "latale",
+      "legacyAppId": 2,
+      "name": "彩虹岛Online",
+      "iconText": "虹",
+      "category": "mmorpg",
+      "enabled": true,
+      "sortIndex": 3,
+      "version": "1",
+      "sizeText": "",
+      "downloadUrl": "",
+      "storePage": "./pages/store.html",
+      "assets": {
+        "icon": "./asset/games/latale/icon.png",
+        "cover": "./asset/games/latale/cover.jpg"
+      },
+      "launch": {
+        "loginPath": "SDOOA\\sdologinentry.dll",
+        "start": "LaTaleLauncher.exe",
+        "client": "LaTaleClient.exe",
+        "arguments": "",
+        "workingDirectory": "."
+      },
+      "scan": {
+        "requiredFiles": ["LaTaleLauncher.exe", "LaTaleClient.exe"],
+        "optionalFiles": ["SDOOA\\sdologinentry.dll", "LaTaleClient_x64.exe"],
+        "shortcutNames": ["彩虹岛", "彩虹岛Online", "LaTale", "Latale"],
+        "folderHints": ["彩虹岛Online", "彩虹岛", "LaTale", "Latale", "latale"]
+      }
+    }
+  ]
+}

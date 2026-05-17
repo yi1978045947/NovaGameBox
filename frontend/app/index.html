@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovaGameBox</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <main class="launcher" data-screen="update">
+        <section class="screen screen-update is-active" data-view="update" data-drag>
+          <div class="window-actions">
+            <button data-native="window.minimize" aria-label="最小化">-</button>
+            <button data-native="window.close" aria-label="关闭">×</button>
+          </div>
+          <div class="update-brand">
+            <div class="brand-mark">N</div>
+            <div class="brand-lines">
+              <span>NOVAGAMEBOX</span>
+              <strong>疾速启动</strong>
+            </div>
+          </div>
+          <div class="update-status">
+            <span class="pulse"></span>
+            <p data-role="update-text">正在检查启动器更新</p>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" data-role="update-progress"></div>
+          </div>
+        </section>
+
+        <section class="screen screen-login" data-view="login" data-drag>
+          <canvas class="particle-canvas" data-role="login-particles"></canvas>
+          <div class="window-actions">
+            <button data-native="window.minimize" aria-label="最小化">-</button>
+            <button data-native="window.close" aria-label="关闭">×</button>
+          </div>
+          <div class="login-orbit"></div>
+          <div class="login-stars"></div>
+          <section class="login-center">
+            <div class="nova-glyph">N</div>
+            <h1>NovaGameBox</h1>
+            <div class="login-switch">
+              <button class="active">SDK</button>
+              <button>快速</button>
+            </div>
+            <button class="account-select">
+              <span class="avatar">N</span>
+              <strong>1978045947</strong>
+              <span class="chevron">⌄</span>
+            </button>
+            <button class="quick-login" data-native="login.open">快捷安全登录</button>
+            <button class="password-login" data-native="login.open">账号密码登录</button>
+            <button class="text-button" data-action="back-update">重新检查更新</button>
+            <button class="text-button muted" data-action="demo-home">跳过登录进入 Demo</button>
+          </section>
+        </section>
+
+        <section class="screen screen-home" data-view="home" data-drag>
+          <header class="home-taskbar">
+            <div class="home-logo">
+              <span>N</span>
+              <strong>NovaGameBox</strong>
+            </div>
+            <div class="home-nav">
+              <div class="nav-history" aria-label="页面导航">
+                <button class="nav-control nav-back" type="button" data-action="focus-mxd-home" aria-label="返回"></button>
+                <button class="nav-control nav-refresh" type="button" data-action="refresh-frame" aria-label="刷新"></button>
+              </div>
+              <form class="search-form" data-role="search-form">
+                <input class="search-box" data-role="search-input" placeholder="搜索游戏、资讯、攻略" />
+                <button class="search-button" type="submit" aria-label="搜索"></button>
+              </form>
+            </div>
+            <div class="home-tools">
+              <button class="tool-icon tool-chat" type="button" data-section="friends" aria-label="社交"><span class="tool-tip">社交</span></button>
+              <button class="tool-icon tool-mail has-badge" type="button" data-badge="3" aria-label="消息盒子"><span class="tool-tip">消息盒子</span></button>
+              <button class="tool-icon tool-download" type="button" data-section="downloads" aria-label="下载管理器"><span class="tool-tip">下载管理器</span></button>
+              <span class="user-dot" role="button" aria-label="账号">N<span class="tool-tip">账号</span></span>
+              <span class="tool-separator"></span>
+              <button class="tool-icon tool-menu" type="button" data-section="settings" aria-label="设置"><span class="tool-tip">设置</span></button>
+              <button class="window-button window-minimize" type="button" data-native="window.minimize" aria-label="最小化"><span class="tool-tip">最小化</span></button>
+              <button class="window-button window-maximize" type="button" data-native="window.maximize" aria-label="最大化"><span class="tool-tip">最大化</span></button>
+              <button class="window-button window-close" type="button" data-native="window.close" aria-label="关闭"><span class="tool-tip">关闭</span></button>
+            </div>
+          </header>
+
+          <aside class="store-rail">
+            <button class="store-main active" data-section="store">商店</button>
+            <div class="store-main-row">
+              <button class="store-main" data-section="library">我的游戏</button>
+              <button class="rail-add-game" type="button" data-action="open-add-game" aria-label="添加本地游戏">+</button>
+            </div>
+            <button class="store-main" data-section="community">社区资讯</button>
+            <button class="store-main" data-section="friends">好友开黑</button>
+            <button class="store-main" data-section="assistant">游戏助手</button>
+            <button class="store-main" data-section="developer">开发者</button>
+            <button class="store-main" data-section="downloads">下载中心</button>
+            <button class="store-main" data-section="settings">设置</button>
+            <p class="rail-title">最近在玩</p>
+            <div class="recent-games" data-role="recent-games"></div>
+            <p class="empty-games" data-role="recent-empty">暂无本地游戏，扫描后显示</p>
+            <section class="feature-hub" aria-label="平台能力">
+              <span data-feature="auth">账号</span>
+              <span data-feature="library">游戏库</span>
+              <span data-feature="download">下载</span>
+              <span data-feature="patch">更新</span>
+              <span data-feature="community">社区</span>
+              <span data-feature="settings">设置</span>
+              <span data-feature="telemetry">状态</span>
+            </section>
+          </aside>
+
+          <section class="store-workspace game-launch-workspace">
+            <iframe
+              class="content-frame"
+              data-role="content-frame"
+              title="游戏内容"
+              src="./pages/mxd_ingame.html"
+            ></iframe>
+            <section class="game-detail-shell" data-role="game-detail-shell" aria-hidden="true">
+              <header class="game-detail-bar">
+                <div class="game-detail-title">
+                  <span class="game-detail-icon" data-role="game-detail-icon">N</span>
+                  <div>
+                    <small>Local Game</small>
+                    <strong data-role="game-detail-title">NovaGameBox</strong>
+                    <span data-role="game-detail-status">未安装</span>
+                  </div>
+                </div>
+                <button type="button" data-action="close-game-detail" aria-label="关闭详情">×</button>
+              </header>
+              <iframe
+                class="game-detail-frame"
+                data-role="game-detail-frame"
+                title="游戏主页"
+                src="about:blank"
+              ></iframe>
+              <footer class="game-detail-actions">
+                <button type="button" data-role="game-detail-launch" data-game-action="launch" data-game-id="">启动</button>
+              </footer>
+            </section>
+          </section>
+
+          <aside class="activity-panel">
+            <header>
+              <span>今日运营</span>
+              <button data-section="downloads">下载</button>
+            </header>
+            <article class="status-card accent-green">
+              <small>启动器</small>
+              <strong>版本检查正常</strong>
+              <span data-role="update-summary">dev 通道 · 本地资源可用</span>
+            </article>
+            <article class="status-card accent-blue">
+              <small>本地游戏</small>
+              <strong data-role="library-count">0 款</strong>
+              <span>支持扫描、启动、修复入口</span>
+            </article>
+            <article class="promo-card">
+              <span>精选活动</span>
+              <strong>冒险岛夏日活动</strong>
+              <button data-action="focus-mxd-home">查看活动</button>
+            </article>
+          </aside>
+
+          <section class="library-panel overlay-panel" data-role="library-panel" aria-hidden="true">
+            <header>
+              <div>
+                <small>Library</small>
+                <h2>我的游戏</h2>
+              </div>
+              <button data-panel-close>×</button>
+            </header>
+            <div class="panel-actions">
+              <button data-action="scan-games">扫描本地游戏</button>
+              <button data-content-url="./pages/store.html">打开商店页</button>
+            </div>
+            <div class="library-grid" data-role="library-grid"></div>
+            <div class="library-empty-state" data-role="library-empty">
+              <strong>暂无本地游戏</strong>
+              <span>点击左侧“+”添加本地游戏，或扫描已安装目录后显示。</span>
+              <button type="button" data-action="open-add-game">添加本地游戏</button>
+            </div>
+          </section>
+
+          <section class="download-center overlay-panel" data-role="download-center" aria-hidden="true">
+            <header>
+              <div>
+                <small>Downloads</small>
+                <h2>下载中心</h2>
+              </div>
+              <button data-panel-close>×</button>
+            </header>
+            <div class="download-list" data-role="download-list"></div>
+          </section>
+
+          <section class="settings-panel overlay-panel" data-role="settings-panel" aria-hidden="true">
+            <header>
+              <div>
+                <small>Settings</small>
+                <h2>设置</h2>
+              </div>
+              <button data-panel-close>×</button>
+            </header>
+            <div class="setting-list">
+              <label>
+                <span>默认下载目录</span>
+                <input value="D:/Games/NovaGameBox" />
+              </label>
+              <label>
+                <span>下载限速</span>
+                <select>
+                  <option>不限速</option>
+                  <option>10 MB/s</option>
+                  <option>5 MB/s</option>
+                </select>
+              </label>
+              <label>
+                <span>启动时自动检查更新</span>
+                <input type="checkbox" checked />
+              </label>
+              <label>
+                <span>Web 内容安全域</span>
+                <input value="本地 app + 白名单 URL" />
+              </label>
+            </div>
+          </section>
+
+          <section class="community-panel overlay-panel" data-role="community-panel" aria-hidden="true">
+            <header>
+              <div>
+                <small>Community</small>
+                <h2>社区与攻略</h2>
+              </div>
+              <button data-panel-close>×</button>
+            </header>
+            <div class="module-grid">
+              <article class="module-card">
+                <small>精选攻略</small>
+                <strong>冒险岛回归路线</strong>
+                <span>接入攻略、公告、评论与收藏入口。</span>
+              </article>
+              <article class="module-card">
+                <small>玩家评价</small>
+                <strong>评分与反馈</strong>
+                <span>预留评分、举报、内容审核状态。</span>
+              </article>
+              <article class="module-card">
+                <small>运营活动</small>
+                <strong>CMS 推荐位</strong>
+                <span>活动、公告、热搜和灰度配置承载位。</span>
+              </article>
+            </div>
+          </section>
+
+          <section class="friends-panel overlay-panel" data-role="friends-panel" aria-hidden="true">
+            <header>
+              <div>
+                <small>Party</small>
+                <h2>好友开黑</h2>
+              </div>
+              <button data-panel-close>×</button>
+            </header>
+            <div class="panel-actions">
+              <button data-native="social.party.create">创建队伍</button>
+              <button data-native="social.invite.send">邀请好友</button>
+            </div>
+            <div class="friend-list">
+              <article class="friend-row"><span>N</span><strong>NovaPlayer</strong><small>在线 · 可邀请</small></article>
+              <article class="friend-row"><span>M</span><strong>MapleMate</strong><small>游戏中 · 冒险岛</small></article>
+              <article class="friend-row"><span>A</span><strong>AlphaTester</strong><small>离开 · 接收消息</small></article>
+            </div>
+          </section>
+
+          <section class="assistant-panel overlay-panel" data-role="assistant-panel" aria-hidden="true">
+            <header>
+              <div>
+                <small>Assistant</small>
+                <h2>游戏助手</h2>
+              </div>
+              <button data-panel-close>×</button>
+            </header>
+            <div class="module-grid">
+              <article class="module-card">
+                <small>修复</small>
+                <strong>文件校验</strong>
+                <span>调用本地校验、补丁修复和启动参数检查。</span>
+                <button data-native="game.repair">开始修复</button>
+              </article>
+              <article class="module-card">
+                <small>记录</small>
+                <strong>截图与录像</strong>
+                <span>预留截图、录像、云存档和覆盖层授权入口。</span>
+                <button data-native="assistant.capture.open">打开工具</button>
+              </article>
+              <article class="module-card">
+                <small>诊断</small>
+                <strong>启动环境</strong>
+                <span>检测磁盘、权限、代理、运行库与崩溃日志。</span>
+                <button data-native="assistant.diagnose">运行诊断</button>
+              </article>
+            </div>
+          </section>
+
+          <section class="developer-panel overlay-panel" data-role="developer-panel" aria-hidden="true">
+            <header>
+              <div>
+                <small>Developer</small>
+                <h2>开发者接入</h2>
+              </div>
+              <button data-panel-close>×</button>
+            </header>
+            <div class="module-grid">
+              <article class="module-card">
+                <small>Manifest</small>
+                <strong>版本清单</strong>
+                <span>校验分支、chunk、签名和启动参数模板。</span>
+                <button data-native="developer.manifest.validate">校验清单</button>
+              </article>
+              <article class="module-card">
+                <small>Release</small>
+                <strong>灰度发布</strong>
+                <span>对应 draft、testing、staged、published 状态机。</span>
+                <button data-native="developer.release.preview">查看发布</button>
+              </article>
+              <article class="module-card">
+                <small>Telemetry</small>
+                <strong>运营数据</strong>
+                <span>下载、启动、崩溃、活动曝光与转化看板入口。</span>
+                <button data-native="telemetry.report.preview">查看数据</button>
+              </article>
+            </div>
+          </section>
+
+          <section class="add-game-modal" data-role="add-game-modal" aria-hidden="true">
+            <article class="add-game-window">
+              <header>
+                <h2>添加本地游戏</h2>
+                <button type="button" data-action="close-add-game" aria-label="关闭">×</button>
+              </header>
+              <div class="add-game-hero">
+                <div class="add-game-scanner" data-role="add-game-scanner" aria-hidden="true">
+                  <span class="scanner-ring"></span>
+                  <span class="scanner-sweep"></span>
+                  <span class="scanner-dot"></span>
+                </div>
+                <strong data-role="add-game-status">扫描完成</strong>
+              </div>
+              <div class="add-game-results">
+                <p data-role="add-game-summary">已经扫描到0款游戏：</p>
+                <div class="add-game-grid" data-role="add-game-grid"></div>
+              </div>
+              <footer>
+                <button type="button" data-action="manual-add-game">手动继续添加</button>
+                <button type="button" data-action="confirm-add-games">添加以上游戏</button>
+              </footer>
+            </article>
+          </section>
+
+          <section class="reference-browser" data-role="reference-browser" aria-hidden="true">
+            <div class="reference-scrim" data-action="close-reference"></div>
+            <article class="reference-window" data-role="reference-window">
+              <header class="reference-window-bar">
+                <div class="reference-title">
+                  <span>内嵌窗口</span>
+                  <strong data-role="reference-title">链接内容</strong>
+                </div>
+                <div class="reference-actions">
+                  <button class="reference-control reference-refresh" type="button" data-action="refresh-reference" aria-label="刷新"></button>
+                  <button class="reference-control reference-external" type="button" data-action="open-reference-external" aria-label="外部打开"></button>
+                  <button class="reference-control reference-close" type="button" data-action="close-reference" aria-label="关闭"></button>
+                </div>
+              </header>
+              <iframe class="reference-frame" data-role="reference-frame" title="链接内容"></iframe>
+            </article>
+          </section>
+        </section>
+      </main>
+      <nav class="game-context-menu" data-role="game-context-menu" aria-hidden="true">
+        <button type="button" data-game-menu-action="pin">置顶</button>
+        <button type="button" data-game-menu-action="remove">从最近在玩删除</button>
+        <button type="button" data-game-menu-action="repair">修复游戏</button>
+        <button type="button" data-game-menu-action="open-install-dir">安装目录</button>
+        <button type="button" data-game-menu-action="uninstall">卸载游戏</button>
+      </nav>
+    </div>
+    <script src="./native_bridge.js"></script>
+    <script src="./game_catalog.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

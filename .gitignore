@@ -1,0 +1,43 @@
+# Visual Studio / IDE
+.vs/
+*.user
+*.suo
+*.opensdf
+*.sdf
+
+# Native build outputs
+bin/
+obj/
+Debug/
+Release/
+Win32/
+x64/
+*.pdb
+*.ilk
+*.exp
+*.tlog/
+*.lastbuildstate
+CefProject/
+
+# Frontend generated files
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/.cache/
+
+# Runtime logs and temporary files
+*.log
+*.tmp
+tmp_*
+tmp_extracted_icons/
+
+# Local archives, reference projects, and detached media artifacts
+*.rar
+*.zip
+*.7z
+artifacts/
+PC_DAOYU/
+
+# OS noise
+Thumbs.db
+Desktop.ini
